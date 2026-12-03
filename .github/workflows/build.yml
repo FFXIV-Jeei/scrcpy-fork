@@ -31,6 +31,7 @@ jobs:
         run: go test ./...
 
       - name: Build
+        id: build
         run: |
           VERSION="${GITHUB_REF_NAME}"
           case "$GITHUB_REF" in
@@ -39,6 +40,7 @@ jobs:
           esac
           go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o Setup.exe .
           ls -l Setup.exe
+          echo "sha=$(sha256sum Setup.exe | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -50,3 +52,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: Setup.exe
+          body: |
+            Setup.exe SHA-256: ${{ steps.build.outputs.sha }}
