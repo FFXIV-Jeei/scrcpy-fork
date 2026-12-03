@@ -69,6 +69,8 @@ type App struct {
 	fails        int
 	reconnecting bool
 	reconnectAt  float64
+
+	updCancel func() // что сделать, если проверку обновлений прервали по Esc
 }
 
 func NewApp(con *Console) *App {
@@ -78,9 +80,13 @@ func NewApp(con *Console) *App {
 	a.cfg = loadSettings(a.cfgPath)
 	a.conf = loadConfig()
 	a.adb = findTools()
-	if a.conf.DeviceIp == "" {
-		a.openWizard() // первый запуск: сразу ищем телефон
-	}
+	first := a.conf.DeviceIp == ""
+	// при запуске: проверка обновлений scrcpy и форка; на первом запуске после неё открывается поиск телефона
+	a.startUpdates(false, func() {
+		if first {
+			a.openWizard()
+		}
+	})
 	return a
 }
 
@@ -199,7 +205,12 @@ func (a *App) handleKey(e Event) {
 	}
 	if a.busy {
 		if e.VK == vkEscape {
+			h := a.updCancel
+			a.updCancel = nil
 			a.cancelJob()
+			if h != nil {
+				h()
+			}
 		}
 		return
 	}

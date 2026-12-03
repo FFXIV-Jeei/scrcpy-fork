@@ -29,6 +29,9 @@ type Settings struct {
 	Audio      bool `json:"audio"`
 	Tunnel     bool `json:"tunnel"`
 	Quality    int  `json:"quality"`
+
+	LastCheck int64    `json:"lastCheck"`          // время последней удачной проверки обновлений (unix)
+	Mirrors   []string `json:"mirrors,omitempty"` // свои зеркала GitHub (по умолчанию - встроенный список)
 }
 
 func defaultSettings() Settings {

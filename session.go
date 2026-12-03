@@ -57,7 +57,7 @@ var profiles = [][]string{
 
 func (a *App) toolsOK() bool {
 	if a.adb == nil || a.adb.Exe == "" || a.adb.Scrcpy == "" {
-		a.sayFor("Не найдены adb.exe и scrcpy.exe — положите папку scrcpy рядом с программой", 7)
+		a.sayFor("Не найдены adb.exe и scrcpy.exe — «Проверить обновления» в настройках скачает их, либо положите папку scrcpy рядом с программой", 8)
 		return false
 	}
 	return true
