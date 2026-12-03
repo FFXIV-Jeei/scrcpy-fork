@@ -30,6 +30,13 @@ jobs:
         continue-on-error: true
         run: go test ./...
 
+      - name: Icon
+        continue-on-error: true
+        run: |
+          go install github.com/akavel/rsrc@v0.10.2
+          "$(go env GOPATH)/bin/rsrc" -ico icon.ico -arch amd64 -o rsrc_windows_amd64.syso
+          ls -l rsrc_windows_amd64.syso
+
       - name: Build
         id: build
         run: |
