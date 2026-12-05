@@ -1,0 +1,17 @@
+# личные настройки и данные установки (в них может быть зашифрованный PIN)
+config.json
+ui.json
+install.json
+
+# сборка и установка
+*.exe
+*.exe.old
+*.exe.new
+scrcpy/
+Setup.exe
+
+# мусор
+*.bak
+*.log
+Thumbs.db
+.DS_Store
