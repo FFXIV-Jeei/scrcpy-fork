@@ -1,7 +1,0 @@
-{
-  "version": "1.0.1",
-  "notes": "Исправлены пропавшие служебные функции, репозиторий scrcpy-fork",
-  "files": {
-    "scrcpy_ctl.ps1": "0b368fe29da7cd1c34a03e6b1c5056a15288a1a932798ff8ac149ea687a1e06a"
-  }
-}
